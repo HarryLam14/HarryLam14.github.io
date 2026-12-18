@@ -1,22 +1,116 @@
 ---
+import { Image } from 'astro:assets';
+import animeIcon from '../assets/interests/anime.png?url';
+import basketballIcon from '../assets/interests/basketball.png?url';
+import booksIcon from '../assets/interests/books.png?url';
+import boulderingIcon from '../assets/interests/bouldering.png?url';
+import cookingIcon from '../assets/interests/cooking.png?url';
+import gamingIcon from '../assets/interests/gaming.png?url';
+import musicIcon from '../assets/interests/music.png?url';
+import woodland from '../assets/woodland.webp';
+import { frontmatter as resume } from '../content/resume.md';
 import Site from '../layouts/Site.astro';
+import { getBlogPosts } from '../lib/blog';
+
+const recentPosts = (await getBlogPosts()).slice(0, 3);
+const dateFormat = new Intl.DateTimeFormat('en-GB', {
+  dateStyle: 'medium',
+  timeZone: 'UTC',
+});
+const { currentRole } = resume;
+const interests = [
+  { name: 'Music', icon: musicIcon },
+  { name: 'Basketball', icon: basketballIcon },
+  { name: 'Cooking', icon: cookingIcon },
+  { name: 'Bouldering', icon: boulderingIcon },
+  { name: 'Gaming', icon: gamingIcon },
+  { name: 'Books', icon: booksIcon },
+  { name: 'Anime', icon: animeIcon },
+];
 ---
 
 <Site title="Harry Lam" description="Harry Lam’s personal website and blog.">
-  <section class="intro">
-    <h1>Harry Lam</h1>
-    <p class="lede">
-      My personal blog and a place to share what I’m working on.
-    </p>
-  </section>
-  <div class="home-links">
-    <a href="/blog/">
-      <span>Read the blog</span>
-      <span aria-hidden="true">↗</span>
-    </a>
-    <a href="/resume/">
-      <span>View my résumé</span>
-      <span aria-hidden="true">↗</span>
-    </a>
+  <div class="home-grid">
+    <section class="card hero">
+      <h1>Harry Lam</h1>
+      <p class="lede">
+        I'm Harry, a software engineer based in London currently working at
+        Spotify.
+      </p>
+    </section>
+    <div class="card woodland">
+      <Image
+        src={woodland}
+        alt=""
+        widths={[400, 640, 1000]}
+        sizes="(max-width: 44rem) 90vw, (max-width: 72rem) 35vw, 27rem"
+        priority
+      />
+    </div>
+    <section class="card home-panel" aria-labelledby="home-blog">
+      <div class="home-panel-header">
+        <h2 id="home-blog">Blog</h2>
+        <a href="/blog/">All posts</a>
+      </div>
+      {recentPosts.length === 0 ? (
+        <p class="home-panel-empty">No posts yet.</p>
+      ) : (
+        <ul class="recent-posts" aria-label="Recent posts">
+          {recentPosts.map(({ id, data }) => (
+            <li>
+              <a class="recent-post" href={`/blog/${id}/`}>
+                {data.cover && (
+                  <Image
+                    class="recent-post-cover"
+                    src={data.cover.image}
+                    alt={data.cover.alt}
+                    width={144}
+                    height={144}
+                    fit="cover"
+                  />
+                )}
+                <div>
+                  <h3>{data.title}</h3>
+                  <time datetime={data.date}>
+                    {dateFormat.format(new Date(data.date))}
+                  </time>
+                  <p>{data.summary}</p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+    <section class="card home-panel" aria-labelledby="home-resume">
+      <div class="home-panel-header">
+        <h2 id="home-resume">Résumé</h2>
+        <a href="/resume/">Full résumé</a>
+      </div>
+      <div class="current-role">
+        <h3>Current role</h3>
+        <p class="role-title">
+          {currentRole.title} · {currentRole.employer}
+        </p>
+        <p>
+          {currentRole.period} · {currentRole.location}
+        </p>
+      </div>
+    </section>
   </div>
+  <section class="interests" aria-labelledby="home-interests">
+    <h2 id="home-interests">Interests</h2>
+    <ul role="list">
+      {interests.map(({ name, icon }) => (
+        <li>
+          <span
+            class="interest-icon"
+            aria-hidden="true"
+            style={{ '--interest-mask': `url("${icon}")` }}
+          ></span>
+          {name}
+        </li>
+      ))}
+    </ul>
+  </section>
 </Site>

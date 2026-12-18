@@ -2,12 +2,23 @@
 import { Content, frontmatter } from '../content/resume.md';
 import Site from '../layouts/Site.astro';
 
-const { title, description } = frontmatter;
+const { title, description, intro, linkedin, currentRole } = frontmatter;
 ---
 
 <Site title={title} description={description}>
-  <article class="resume">
+  <article class="card content-card resume">
     <h1>{title}</h1>
+    <p>{intro}</p>
+    <p>
+      <a href={linkedin}>LinkedIn</a>
+    </p>
+    <h2>Experience</h2>
+    <h3>{currentRole.title}</h3>
+    <p>
+      {currentRole.employer}
+      <br />
+      {currentRole.period} · {currentRole.location}
+    </p>
     <Content />
   </article>
 </Site>

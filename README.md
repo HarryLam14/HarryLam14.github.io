@@ -15,7 +15,7 @@ Use Node 24 and npm. Run `npm ci` once after cloning, then `npm run dev` and ope
 
 ## Update the résumé
 
-Edit [src/content/resume.md](src/content/resume.md) to update the introduction, experience, education, or certification. Preview your edits at `/resume/` with `npm run dev`.
+Edit [src/content/resume.md](src/content/resume.md) to update the introduction, experience, education, or certification. The `currentRole` fields update both the homepage preview and the first experience entry. Preview your edits at `/resume/` with `npm run dev`.
 
 ## Deployment
 

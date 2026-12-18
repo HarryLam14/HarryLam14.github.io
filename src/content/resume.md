@@ -1,18 +1,14 @@
 ---
 title: Résumé
 description: Harry Lam’s experience, education, and skills.
+intro: I’m Harry, a backend engineer at Spotify based in the UK.
+linkedin: https://www.linkedin.com/in/harrylam6
+currentRole:
+  title: Backend Engineer
+  employer: Spotify
+  period: October 2024 – Present
+  location: London, UK
 ---
-
-I’m Harry, a backend engineer at Spotify based in the UK.
-
-[LinkedIn](https://www.linkedin.com/in/harrylam6)
-
-## Experience
-
-### Backend Engineer
-
-Spotify\
-October 2024 – Present · London, UK
 
 ### Junior Software Engineer
 

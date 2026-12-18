@@ -1,4 +1,6 @@
 ---
+import '@fontsource-variable/bricolage-grotesque/wght.css';
+import '@fontsource-variable/dm-sans/wght.css';
 import '../styles/site.css';
 
 interface Props {
@@ -11,7 +13,6 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const links = [
   { label: 'Home', href: '/' },
   { label: 'Blog', href: '/blog/' },
-  { label: 'About', href: '/about/' },
   { label: 'Résumé', href: '/resume/' },
 ];
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -25,6 +26,41 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title === 'Harry Lam' ? title : `${title} | Harry Lam`}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <script is:inline>
+      const themeRoot = document.documentElement;
+      const themeKey = 'site-theme';
+      try {
+        if (localStorage.getItem(themeKey) === 'light') {
+          themeRoot.dataset.theme = 'light';
+        }
+      } catch {
+        // Keep the default theme when storage is unavailable.
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const toggle = document.querySelector('#theme-toggle');
+        const updateToggle = () => {
+          const nextTheme =
+            themeRoot.dataset.theme === 'light' ? 'dark' : 'light';
+          const label = `Switch to ${nextTheme} mode`;
+          toggle.setAttribute('aria-label', label);
+          toggle.title = label;
+        };
+
+        updateToggle();
+        toggle.hidden = false;
+        toggle.addEventListener('click', () => {
+          const theme = themeRoot.dataset.theme === 'light' ? 'dark' : 'light';
+          themeRoot.dataset.theme = theme;
+          updateToggle();
+          try {
+            localStorage.setItem(themeKey, theme);
+          } catch {
+            // The current page can still switch themes.
+          }
+        });
+      });
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">
@@ -46,6 +82,19 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           </a>
         ))}
       </nav>
+      <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        aria-label="Switch to light mode"
+        title="Switch to light mode"
+        hidden
+      >
+        <span class="theme-toggle-thumb" aria-hidden="true">
+          <span class="theme-sun">☀︎</span>
+          <span class="theme-moon">☾</span>
+        </span>
+      </button>
     </header>
     <main id="main">
       <slot />
