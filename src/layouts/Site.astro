@@ -1,0 +1,58 @@
+---
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+  { label: 'Home', href: '/' },
+  { label: 'Blog', href: '/blog/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Résumé', href: '/resume/' },
+];
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === 'Harry Lam' ? title : `${title} | Harry Lam`}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <header class="site-header">
+      <a class="wordmark" href="/">
+        Harry Lam
+      </a>
+      <nav aria-label="Main">
+        {links.map(({ label, href }) => (
+          <a
+            href={href}
+            aria-current={
+              path === (href.replace(/\/$/, '') || '/') ? 'page' : undefined
+            }
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <span>Harry Lam</span>
+      <a href="https://github.com/HarryLam14">GitHub</a>
+    </footer>
+  </body>
+</html>

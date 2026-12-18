@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { title, date, summary, cover } = post.data;
+const { Content } = await render(post);
+const dateLabel = new Intl.DateTimeFormat('en-GB', {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+}).format(new Date(date));
+---
+
+<Site title={title} description={summary}>
+  <article>
+    <header class="post-header">
+      <a class="back-link" href="/blog/">
+        ← Blog
+      </a>
+      <h1>{title}</h1>
+      <time datetime={date}>{dateLabel}</time>
+      <p class="lede">{summary}</p>
+    </header>
+    {cover && (
+      <Image
+        class="cover"
+        src={cover.image}
+        alt={cover.alt}
+        widths={[480, 768, 1200]}
+        sizes="(max-width: 50rem) 100vw, 48rem"
+      />
+    )}
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Site>

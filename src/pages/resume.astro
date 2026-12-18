@@ -1,0 +1,41 @@
+---
+import { Content, frontmatter } from '../content/resume.md';
+import Site from '../layouts/Site.astro';
+
+const { title, description } = frontmatter;
+---
+
+<Site title={title} description={description}>
+  <article class="resume">
+    <h1>{title}</h1>
+    <Content />
+  </article>
+</Site>
+
+<style>
+  .resume {
+    max-width: 47rem;
+  }
+
+  .resume :global(h1 + p) {
+    max-width: 38rem;
+    font-size: clamp(1.1rem, 2.8vw, 1.35rem);
+    color: var(--muted);
+  }
+
+  .resume :global(h2) {
+    margin: clamp(2.5rem, 6vw, 3.5rem) 0 1rem;
+  }
+
+  .resume :global(h3) {
+    margin: 1rem 0 0.25rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--line);
+    font-size: 1.1rem;
+  }
+
+  .resume :global(h3 + p) {
+    margin: 0;
+    color: var(--muted);
+  }
+</style>

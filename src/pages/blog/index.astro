@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.localeCompare(a.data.date) || a.id.localeCompare(b.id),
+);
+const dateFormat = new Intl.DateTimeFormat('en-GB', {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+});
+---
+
+<Site title="Blog" description="Personal blog posts by Harry Lam.">
+  <h1>Blog</h1>
+  {posts.length === 0 ? (
+    <p class="lede">No posts yet.</p>
+  ) : (
+    <ul class="post-list">
+      {posts.map(({ id, data }) => (
+        <li>
+          <time datetime={data.date}>
+            {dateFormat.format(new Date(data.date))}
+          </time>
+          <h2>
+            <a href={`/blog/${id}/`}>{data.title}</a>
+          </h2>
+          <p>{data.summary}</p>
+        </li>
+      ))}
+    </ul>
+  )}
+</Site>
